@@ -519,7 +519,7 @@ class CurveSimParameters:
         return u, v
 
     @staticmethod
-    def propagate_sigma(e, omega, sigma_e, sigma_omega):
+    def propagate_sigma_u_v(e, omega, sigma_e, sigma_omega):
         """First-order error propagation for e_omega_to_u_v.
 
         The linearization fails when e is not much larger than sigma_e
@@ -543,8 +543,8 @@ class CurveSimParameters:
 
         start_u, start_v = CurveSimParameters.e_omega_to_u_v(fp_e.startvalue, fp_o.startvalue)
         mu_u, mu_v = CurveSimParameters.e_omega_to_u_v(fp_e.prior_mu, fp_o.prior_mu)
-        sigma_u, sigma_v = CurveSimParameters.propagate_sigma(fp_e.startvalue, fp_o.startvalue, fp_e.sigma, fp_o.sigma)
-        prior_sigma_u, prior_sigma_v = CurveSimParameters.propagate_sigma(fp_e.prior_mu, fp_o.prior_mu, fp_e.prior_sigma, fp_o.prior_sigma)
+        sigma_u, sigma_v = CurveSimParameters.propagate_sigma_u_v(fp_e.startvalue, fp_o.startvalue, fp_e.sigma, fp_o.sigma)
+        prior_sigma_u, prior_sigma_v = CurveSimParameters.propagate_sigma_u_v(fp_e.prior_mu, fp_o.prior_mu, fp_e.prior_sigma, fp_o.prior_sigma)
         r = np.sqrt(fp_e.upper)  # Bounds: u, v lie in a disc of radius sqrt(e_upper), so use its bounding box
 
         fp_e.startvalue, fp_o.startvalue = start_u, start_v
