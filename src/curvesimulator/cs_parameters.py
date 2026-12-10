@@ -4,6 +4,7 @@ from colorama import Fore, Style
 import configparser
 import copy
 from datetime import datetime
+from importlib.metadata import version, PackageNotFoundError  # find version number of installed package
 import json
 from matplotlib import colors as mcolors
 import numpy as np
@@ -13,6 +14,7 @@ import random
 import shutil
 import sys
 import time
+import tomllib  # find version number of developer in pyproject.toml
 from typing import TYPE_CHECKING, cast
 
 from .cs_observations import TotalObservations
@@ -81,7 +83,7 @@ class CurveSimParameters:
         log_file = open(self.results_directory + "console.txt", "w", encoding="utf-8")  # use "a" to append instead
         sys.stdout = Tee(sys.__stdout__, log_file)
         sys.stderr = Tee(sys.__stderr__, log_file)  # also captures tracebacks
-        print(datetime.now().astimezone().strftime("%d.%m.%Y %H:%M:%S UTC%z"))
+        print(f"{datetime.now().astimezone().strftime("%d.%m.%Y %H:%M:%S UTC%z")}, {self.version_number()}")
 
         self.result_file = "results_single_run.json"
         self.result_file = CurveSimParameters.check_filename_and_add_path(self.result_file, "result_file", self.results_directory)
@@ -738,6 +740,19 @@ class CurveSimParameters:
         initial_values = [fp.initial_values(rng, self.walkers) for fp in self.fitting_params]
         theta0 = np.array(initial_values)
         return theta0.T
+
+    def version_number(self):
+        # from importlib.metadata import version, PackageNotFoundError
+        _version = "???"
+        try:  # installed as package?
+            _version = "CurveSimulator version " + version("curvesimulator") + " (Package)"
+        except PackageNotFoundError:  # developer
+            # import tomllib
+            from pathlib import Path
+            with open(Path(__file__).parent.parent.parent / "pyproject.toml", "rb") as f:
+                _version = "CurveSimulator version " + tomllib.load(f)["project"]["version"] + " (Developer)"
+        self.version = _version
+        return self.version
 
 
 class FittingParameter:
