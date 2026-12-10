@@ -83,7 +83,7 @@ class CurveSimParameters:
         log_file = open(self.results_directory + "console.txt", "w", encoding="utf-8")  # use "a" to append instead
         sys.stdout = Tee(sys.__stdout__, log_file)
         sys.stderr = Tee(sys.__stderr__, log_file)  # also captures tracebacks
-        print(f"{datetime.now().astimezone().strftime("%d.%m.%Y %H:%M:%S UTC%z")}, {self.version_number()}")
+        print(f"{datetime.now().astimezone().strftime("%d.%m.%Y %H:%M:%S UTC%z")}, {self.version_number("curvesimulator")}")
 
         self.result_file = "results_single_run.json"
         self.result_file = CurveSimParameters.check_filename_and_add_path(self.result_file, "result_file", self.results_directory)
@@ -741,16 +741,16 @@ class CurveSimParameters:
         theta0 = np.array(initial_values)
         return theta0.T
 
-    def version_number(self):
+    def version_number(self, package_name):
         # from importlib.metadata import version, PackageNotFoundError
         _version = "???"
         try:  # installed as package?
-            _version = "CurveSimulator version " + version("curvesimulator") + " (Package)"
+            _version = package_name + " version " + version(package_name)
         except PackageNotFoundError:  # developer
             # import tomllib
             from pathlib import Path
             with open(Path(__file__).parent.parent.parent / "pyproject.toml", "rb") as f:
-                _version = "CurveSimulator version " + tomllib.load(f)["project"]["version"] + " (Developer)"
+                _version = package_name + " version " + tomllib.load(f)["project"]["version"] + " (developer)"
         self.version = _version
         return self.version
 
