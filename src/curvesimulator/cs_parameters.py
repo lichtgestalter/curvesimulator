@@ -9,14 +9,13 @@ import json
 from matplotlib import colors as mcolors
 import numpy as np
 import os
-from pathlib import PurePath
+from pathlib import Path, PurePath
 import random
 import shutil
 import sys
 import time
 import tomllib  # find version number of developer in pyproject.toml
 from typing import TYPE_CHECKING, cast
-
 from .cs_observations import TotalObservations
 from curvesimulator.cs_physics import CurveSimPhysics
 
@@ -742,13 +741,10 @@ class CurveSimParameters:
         return theta0.T
 
     def version_number(self, package_name):
-        # from importlib.metadata import version, PackageNotFoundError
         _version = "???"
         try:  # installed as package?
             _version = package_name + " version " + version(package_name)
         except PackageNotFoundError:  # developer
-            # import tomllib
-            from pathlib import Path
             with open(Path(__file__).parent.parent.parent / "pyproject.toml", "rb") as f:
                 _version = package_name + " version " + tomllib.load(f)["project"]["version"] + " (developer)"
         self.version = _version
