@@ -620,7 +620,7 @@ class CurveSimParameters:
         """Find the name of the non-existing subdirectory with
         the lowest number and create this subdirectory."""
         if not os.path.isdir(self.results_directory):
-            print(f"{Fore.RED}\nERROR: Fitting results directory {self.results_directory} does not exist.{Style.RESET_ALL}")
+            print(f"{Fore.RED}\nERROR: Result directory {self.results_directory} does not exist.{Style.RESET_ALL}")
             sys.exit(1)
         # Filter numeric subdirectory names and checks if they are directories.
         existing_subdirectories = [int(subdir) for subdir in os.listdir(self.results_directory)
