@@ -238,10 +238,13 @@ class CurveSimResults(dict):
             grid=None,          # bool: display grid?
             show_plot=False,    # bool: show plot?
             plot_file=None,     # file name if the plot shall be saved as .png
+            dpi=100,            # 100 dpi generates png files with 600x1000 pixels with default width and height
+            width=10,           # [inch]
+            height=6,           # [inch]
     ) -> None:
         if data_labels is None:
             data_labels = [f"data{i}" for i in range(len(y_lists))]
-        plt.figure(figsize=(10, 6))
+        plt.figure(figsize=(width, height))
         plt.xlabel(x_label)
         plt.ylabel(y_label)
         plt.title(title)
@@ -284,12 +287,12 @@ class CurveSimResults(dict):
         if grid:
             plt.grid(True)
         if plot_file:
-            plt.savefig(plot_file)
+            plt.savefig(plot_file, dpi=dpi)
         if show_plot:
             plt.show()
         plt.close()
 
-    def plot_param(self, eclipser, eclipsee, param, start, end, filename="", title=None):
+    def plot_param(self, p, eclipser, eclipsee, param, start, end, filename="", title=None):
         if not title:
             title = f"{os.path.splitext(os.path.basename(filename))[0]}, {self["ProgramParameters"]["comment"]} (dt={self["ProgramParameters"]["dt"]})"
         transit_times = self.get_transit_data(eclipser, eclipsee, "TT")
@@ -307,6 +310,9 @@ class CurveSimResults(dict):
             left=start,
             right=end,
             plot_file=filename,
+            dpi=p.plot_dpi,
+            width=p.plot_width,
+            height=p.plot_height,
         )
 
     def get_transit_data(self, eclipser, eclipsee, param):
@@ -315,7 +321,7 @@ class CurveSimResults(dict):
         return param_list
 
     @staticmethod
-    def ttv_to_date_plot_toi4504_specific(o: TotalObservations, amplitude: float, period, x_offset, osc_per):
+    def ttv_to_date_plot_toi4504_specific(o: TotalObservations, p: CurveSimParameters, amplitude: float, period, x_offset, osc_per):
         tt_tess = np.array(o.tt.measured_tt["tt"][:13], dtype=float)
         transit_numbers = np.array(o.tt.measured_tt["nr"][:13], dtype=float)
         ttv_to_date = [tt - tt_tess[0] - n * osc_per for n, tt in zip(transit_numbers, tt_tess)]
@@ -338,10 +344,13 @@ class CurveSimResults(dict):
             grid=True,
             legend=True,
             plot_file=f"TTV_to_date_{osc_per:.4f}.png",
+            dpi=p.plot_dpi,
+            width=p.plot_width,
+            height=p.plot_height,
         )
 
     @staticmethod
-    def ttv_to_date_plot(o: TotalObservations, eclipser: CurveSimBody, amplitude: float, period, x_offset, osc_per):
+    def ttv_to_date_plot(o: TotalObservations, p: CurveSimParameters, eclipser: CurveSimBody, amplitude: float, period, x_offset, osc_per):
         """ unused and untested
             This is a generalized version of ttv_to_date_plot_TOI4504_specific()
             To use this meaningfully, you need reasonable values for amplitude, period, x_offset and osc_per
@@ -373,6 +382,9 @@ class CurveSimResults(dict):
             grid=True,
             legend=True,
             plot_file=f"TTV_to_date_{osc_per:.4f}.png",
+            dpi=p.plot_dpi,
+            width=p.plot_width,
+            height=p.plot_height,
         )
 
     @staticmethod
@@ -391,6 +403,9 @@ class CurveSimResults(dict):
             grid=False,
             legend=False,
             plot_file=p.results_directory + plot_filename,
+            dpi=p.plot_dpi,
+            width=p.plot_width,
+            height=p.plot_height,
         )
 
     @staticmethod
@@ -415,6 +430,9 @@ class CurveSimResults(dict):
             left=min_time,
             right=max_time,
             plot_file=p.results_directory + plot_filename,
+            dpi=p.plot_dpi,
+            width=p.plot_width,
+            height=p.plot_height,
         )
 
     @staticmethod
@@ -442,6 +460,9 @@ class CurveSimResults(dict):
             # top=p.flux_plots_top,
             # bottom=p.flux_plots_bottom,
             plot_file=p.results_directory + plot_filename,
+            dpi=p.plot_dpi,
+            width=p.plot_width,
+            height=p.plot_height,
         )
         if not o.tt.measured_tt.empty:
         # if o.tt.measured_tt is not None:
@@ -466,6 +487,9 @@ class CurveSimResults(dict):
                     top=p.flux_plots_top,
                     bottom=p.flux_plots_bottom,
                     plot_file=f"{directory}{transit.eclipser}_{transit.nr}_{plot_filename}",
+                    dpi=p.plot_dpi,
+                    width=p.plot_width,
+                    height=p.plot_height,
                 )
 
     @staticmethod
@@ -484,6 +508,9 @@ class CurveSimResults(dict):
             grid=False,
             legend=True,
             plot_file=p.results_directory + plot_filename,
+            dpi=p.plot_dpi,
+            width=p.plot_width,
+            height=p.plot_height,
         )
 
     @staticmethod
@@ -502,6 +529,9 @@ class CurveSimResults(dict):
             grid=False,
             legend=True,
             plot_file=p.results_directory + plot_filename,
+            dpi=p.plot_dpi,
+            width=p.plot_width,
+            height=p.plot_height,
         )
 
     @staticmethod
@@ -525,7 +555,7 @@ class CurveSimResults(dict):
         # top = None
         plot_file = p.results_directory + plot_filename
 
-        plt.figure(figsize=(10, 6))
+        plt.figure(figsize=(p.plot_width, p.plot_height))
         plt.xlabel(x_label)
         plt.ylabel(y_label)
         plt.title(title)
@@ -542,7 +572,7 @@ class CurveSimResults(dict):
         plt.hlines(0, left, right, colors="xkcd:black", linewidth=1)
         plt.hlines(o.rv.total_error.mean(), left, right, colors="xkcd:warm grey", linewidth=1, linestyles="--")
         plt.hlines(-o.rv.total_error.mean(), left, right, colors="xkcd:warm grey", linewidth=1, linestyles="--")
-        plt.savefig(plot_file)
+        plt.savefig(plot_file, dpi=p.plot_dpi)
         plt.close()
 
     @staticmethod
@@ -582,7 +612,7 @@ class CurveSimResults(dict):
         # top = None
         plot_file = p.results_directory + subdirectory + plot_filename
 
-        plt.figure(figsize=(10, 6))
+        plt.figure(figsize=(p.plot_width, p.plot_height))
         plt.xlabel(x_label)
         plt.ylabel(y_label)
         plt.title(title)
@@ -594,7 +624,7 @@ class CurveSimResults(dict):
         plt.vlines(o.flux.time_d, o.flux.residuals - o.flux.total_error, o.flux.residuals + o.flux.total_error, colors="xkcd:black", linewidth=1)
         plt.plot(x[0], y[0], marker=markers[0], markersize=markersizes[0], linestyle=linestyles[0], label=data_labels[0], color=colors[0], linewidth=linewidths[0])
         plt.hlines(0, left, right, colors="xkcd:black", linewidth=1)
-        plt.savefig(plot_file)
+        plt.savefig(plot_file, dpi=p.plot_dpi)
         plt.close()
 
     @staticmethod
@@ -612,7 +642,7 @@ class CurveSimResults(dict):
         linewidths = [0]
         plot_file = p.results_directory + plot_filename
 
-        plt.figure(figsize=(10, 6))
+        plt.figure(figsize=(p.plot_width, p.plot_height))
         plt.xlabel(x_label)
         plt.ylabel(y_label)
         plt.title(title)
@@ -623,5 +653,5 @@ class CurveSimResults(dict):
         # plt.vlines(o.flux.time_d, o.flux.residuals - o.flux.total_error, o.flux.residuals + o.flux.total_error, colors="xkcd:black", linewidth=1)
         plt.plot(x[0], y[0], marker=markers[0], markersize=markersizes[0], linestyle=linestyles[0], label=data_labels[0], color=colors[0], linewidth=linewidths[0])
         plt.hlines(0, x[0][0], x[0][-1], colors="xkcd:black", linewidth=1)
-        plt.savefig(plot_file)
+        plt.savefig(plot_file, dpi=p.plot_dpi)
         plt.close()

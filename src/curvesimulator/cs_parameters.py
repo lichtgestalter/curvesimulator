@@ -108,6 +108,9 @@ class CurveSimParameters:
         section = "Results"
         self.comment = self.read_param(config, section, "comment", "No comment", evaluate=False, forced_type=str)
         self.verbose = self.read_param(config, section, "verbose", "False", evaluate=True, forced_type=bool)
+        self.plot_width = self.read_param(config, section, "plot_width", "10", evaluate=True, forced_type=int, lower=1, upper=1000)
+        self.plot_height = self.read_param(config, section, "plot_height", "6", evaluate=True, forced_type=int, lower=1, upper=1000)
+        self.plot_dpi = self.read_param(config, section, "plot_dpi", "100", evaluate=True, forced_type=int)
         self.print_initial_body_states = self.read_param(config, section, "print_initial_body_states", "False", evaluate=True, forced_type=bool)
         self.transit_precision = self.read_param(config, section, "transit_precision", "1", evaluate=True, forced_type=float, lower=0)
         self.flux_data_directory = self.read_param(config, section, "flux_data_directory", ".", evaluate=False, forced_type=str)
@@ -177,6 +180,7 @@ class CurveSimParameters:
         self.video_file = CurveSimParameters.check_filename_and_add_path(self.video_file, "video_file", self.results_directory)
         self.frames = self.read_param(config, section, "frames", "250", evaluate=True, forced_type=int, lower=1)
         self.fps = self.read_param(config, section, "fps", "25", evaluate=True, forced_type=int, lower=1)
+        self.video_dpi = self.read_param(config, section, "video_dpi", "100", evaluate=True, forced_type=int)
         self.clockwise = self.read_param(config, section, "clockwise", "False", evaluate=True, forced_type=bool)
 
         section = "VideoScale"
@@ -250,8 +254,8 @@ class CurveSimParameters:
         self.lower_curve_dot_color = CurveSimParameters.get_color_param(config, section, "lower_curve_dot_color", "xkcd:green apple")
 
         # dimensions
-        self.figure_width = self.read_param(config, section, "figure_width", "16", evaluate=True, forced_type=int, lower=1, upper=1000)
-        self.figure_height = self.read_param(config, section, "figure_height", "8", evaluate=True, forced_type=int, lower=1, upper=1000)
+        self.video_width = self.read_param(config, section, "video_width", "16", evaluate=True, forced_type=int, lower=1, upper=1000)
+        self.video_height = self.read_param(config, section, "video_height", "8", evaluate=True, forced_type=int, lower=1, upper=1000)
         self.xlim = self.read_param(config, section, "xlim", "1.25", evaluate=True, forced_type=float, lower=0)
         self.ylim = self.read_param(config, section, "xlim", "1.0", evaluate=True, forced_type=float, lower=0)
 

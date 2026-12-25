@@ -1,16 +1,16 @@
-05.11.2026 22:29:45 UTC+0100
+25.12.2026 22:24:25 UTC+0100, curvesimulator version 0.6.15 (developer)
 CurveSimObservations: flux 346, rv 7, tt 2, sim 2881
 CurveSimParameters from config1.ini
 Calculating 2,881 steps: 
-Integrating 2881 steps forwards.  Using Rebound integrator whfast.  10%  20%  30%  40%  50%  60%  70%  80%  90% 100%    0.053 seconds  (54609 steps/second)
+Integrating 2881 steps forwards.  Using Rebound integrator whfast.  10%  20%  30%  40%  50%  60%  70%  80%  90% 100%    0.053 seconds  (54787 steps/second)
 Relative change of energy during simulation: backwards: 0.0, forwards: -14.5 (Log10)
 Saved simulated flux to ./0000/flux_sim.csv including white noise with standard deviation 0.0004
-Animating      500 frames:  10%  20%  30%  40%  50%  60%  70%  80%  90%     2.40 seconds  (208 frames/second)
+Animating      500 frames:  10%  20%  30%  40%  50%  60%  70%  80%  90%     2.51 seconds  (199 frames/second)
 ./0000/video.mp4 saved.
 Calculating 346 steps: 
-Integrating 346 steps forwards.  Using Rebound integrator whfast.  10%  20%  30%  40%  50%  60%  70%  80%  90%    0.010 seconds  (33006 steps/second)
+Integrating 346 steps forwards.  Using Rebound integrator whfast.  10%  20%  30%  40%  50%  60%  70%  80%  90%    0.011 seconds  (30639 steps/second)
 Relative change of energy during simulation: backwards: 0.0, forwards: -13.7 (Log10)
-CurveSimResults:
+Using Rebound integrator whfast. CurveSimResults:
 InnerPlanet       1 transit
 OuterPlanet       1 transit
 Results have been saved in ./0000/

@@ -223,8 +223,9 @@ class CurveSimAnimation:
         Top right: edge-on view
         Bottom: upper curve (default: lightcurve) and lower curve (default :rv-curve)"""
         fig = plt.figure()
-        fig.set_figwidth(p.figure_width)
-        fig.set_figheight(p.figure_height)
+        fig.set_dpi(p.video_dpi)
+        fig.set_figwidth(p.video_width)
+        fig.set_figheight(p.video_height)
         fig.set_facecolor(p.video_background_color)  # background color outside of ax_left and ax_lightcurve
         buffer = 0
         fig.subplots_adjust(left=buffer, right=1.0 - buffer, bottom=buffer, top=1 - buffer)  # Positions of the subplots edges, as a fraction of the figure width.
@@ -412,7 +413,7 @@ class CurveSimAnimation:
         buf = np.asarray(renderer.buffer_rgba())
         height, width = buf.shape[0], buf.shape[1]
         # libx264 with yuv420p output requires even width/height. Odd pixel dimensions
-        # (which can happen depending on figure_width/figure_height/dpi) make FFmpeg exit
+        # (which can happen depending on video_width/video_height/dpi) make FFmpeg exit
         # immediately, which in turn causes a BrokenPipeError on the very first stdin.write().
         width -= width % 2
         height -= height % 2

@@ -438,7 +438,7 @@ class CurveSimMCMC:
                     if i == len(axes) - 1:
                         ax.set_xlabel("Steps including burn-in (red line)")  # Only last subplot
                 try:
-                    plt.savefig(plot_filename)
+                    plt.savefig(plot_filename, dpi=p.plot_dpi)
                 # except:
                 #     print(f"{Fore.RED}\nERROR: Saving Trace Plot failed.{Style.RESET_ALL}")
                 except (OSError, ValueError) as e:
@@ -524,7 +524,7 @@ class CurveSimMCMC:
         # densities, bin_edges, samples = self.derived_param_histogram(0, 1, lambda x, y: x + y/10, bins, axes[-1])   # derivedparams
         plt.tight_layout()
         try:
-            plt.savefig(plot_filename)
+            plt.savefig(plot_filename, dpi=p.plot_dpi)
         except (OSError, ValueError) as e:
             print(f"{Fore.RED}\nERROR: Saving Trace Plot failed. ({type(e).__name__}): {e}{Style.RESET_ALL}")
         # except:
@@ -546,7 +546,7 @@ class CurveSimMCMC:
                     )
                     fig.suptitle(f"Corner plot. {steps_done} steps after burn-in.", fontsize=16)
                     try:
-                        plt.savefig(plot_filename)
+                        plt.savefig(plot_filename, dpi=p.plot_dpi)
                     # except:
                     #     print(f"{Fore.RED}\nERROR: Saving corner plot failed.{Style.RESET_ALL}")
                     except (OSError, ValueError) as e:
@@ -587,7 +587,7 @@ class CurveSimMCMC:
                     if dim == p.fparams_count - 1:
                         ax.set_xlabel("Steps including burn-in (red line)")  # Only last subplot
                 try:
-                    plt.savefig(plot_filename)
+                    plt.savefig(plot_filename, dpi=p.plot_dpi)
                 # except:
                 #     print(f"{Fore.RED}\nERROR: Saving autocorrelation plot failed.{Style.RESET_ALL}")
                 except (OSError, ValueError) as e:
@@ -600,8 +600,8 @@ class CurveSimMCMC:
                 self.autocorrelation_function_plot_ok = False
 
     @staticmethod
-    def _plot_with_bottom_legend(x, y_data, labels, colors, linestyles, xlabel, title, plot_filename):
-        fig, ax = plt.subplots(figsize=(10, 6))
+    def _plot_with_bottom_legend(p: CurveSimParameters, x, y_data, labels, colors, linestyles, xlabel, title, plot_filename):
+        fig, ax = plt.subplots(figsize=(p.plot_width, p.plot_height))
         for i, (y, label) in enumerate(zip(y_data, labels)):
             color = colors[i % len(colors)]
             linestyle = linestyles[(i // len(colors)) % len(linestyles)]
@@ -625,7 +625,7 @@ class CurveSimMCMC:
         fig.subplots_adjust(bottom=0.05 + 0.03 * math.ceil(n_labels / ncol))  # reserve extra space below for the legend
 
         try:
-            plt.savefig(plot_filename, bbox_inches="tight")  # prevents cutting off the legend
+            plt.savefig(plot_filename, dpi=p.plot_dpi, bbox_inches="tight")  # prevents cutting off the legend
         # except Exception:
         #     print(f"{Fore.RED}\nERROR: Saving plot '{plot_filename}' failed.{Style.RESET_ALL}")
         except (OSError, ValueError) as e:
@@ -652,13 +652,13 @@ class CurveSimMCMC:
         linestyles = ["solid", "dashed", "dashdot", "dotted"]
         labels = p.body_param_unit_names
 
-        self._plot_with_bottom_legend(steps, integrated_autocorrelation_time, labels, colors, linestyles,
+        self._plot_with_bottom_legend(p, steps, integrated_autocorrelation_time, labels, colors, linestyles,
                                       xlabel="Steps after burn-in",
                                       title=f"Integrated Autocorrelation Time per Dimension after {steps_done} steps",
                                       plot_filename=plot_filename1)
 
         steps_done_div_integrated_autocorrelation_time = steps / integrated_autocorrelation_time
-        self._plot_with_bottom_legend(steps, steps_done_div_integrated_autocorrelation_time, labels, colors, linestyles,
+        self._plot_with_bottom_legend(p, steps, steps_done_div_integrated_autocorrelation_time, labels, colors, linestyles,
                                       xlabel="Steps after burn-in",
                                       title=f"Steps divided by Integrated Autocorrelation Time per Dimension after {steps_done} steps",
                                       plot_filename=plot_filename2)
@@ -670,7 +670,7 @@ class CurveSimMCMC:
                 plot_filename = self.results_directory + plot_filename
                 acceptance_fractions_array = np.stack(self.acceptance_fractions, axis=0).T  # shape: (num_lines, 32)
                 steps = [step for step in range(p.chunk_size + self.loaded_steps, steps_done + 1, p.chunk_size)]
-                fig, ax = plt.subplots(figsize=(10, 6))
+                fig, ax = plt.subplots(figsize=(p.plot_width, p.plot_height))
                 for i in range(acceptance_fractions_array.shape[0]):
                     ax.plot(steps, acceptance_fractions_array[i], label=f"Line {i + 1}", color="xkcd:tree green", alpha=0.15)
                 ax.set_xlabel("Steps after burn-in")
@@ -678,7 +678,7 @@ class CurveSimMCMC:
                 ax.set_title(f"Acceptance Fraction per Walker after {steps_done} steps")
                 plt.tight_layout()
                 try:
-                    plt.savefig(plot_filename)
+                    plt.savefig(plot_filename, dpi=p.plot_dpi)
                 # except:
                 #     print(f"{Fore.RED}\nERROR: Saving acceptance plot failed.{Style.RESET_ALL}")
                 except (OSError, ValueError) as e:
@@ -700,7 +700,7 @@ class CurveSimMCMC:
     def reduced_chi_squared_over_time_plot(self, p: CurveSimParameters, steps_done, plot_filename):
         plot_filename = self.results_directory + plot_filename
         steps = [step for step in range(p.chunk_size + self.loaded_steps, steps_done + 1, p.chunk_size)]
-        fig, ax = plt.subplots(figsize=(10, 6))
+        fig, ax = plt.subplots(figsize=(p.plot_width, p.plot_height))
         # print(f"red_chi^2 (from observation update): {self.reduced_chi_squared_over_time[-1]:.3f}")
         ax.plot(steps, self.reduced_chi_squared_over_time, label="Total", marker="o", markersize=2, color="xkcd:black")
         ax.plot(steps, self.reduced_chi_squared_over_time_flux, label="Flux", marker="o", markersize=2, color="xkcd:tomato")
@@ -712,7 +712,7 @@ class CurveSimMCMC:
         ax.legend(loc="upper right")
         plt.tight_layout()
         try:
-            plt.savefig(plot_filename)
+            plt.savefig(plot_filename, dpi=p.plot_dpi)
         # except:
         #     print(f"{Fore.RED}\nERROR: Saving Reduced Chi^2 over time plot failed.{Style.RESET_ALL}")
         except (OSError, ValueError) as e:
@@ -752,7 +752,7 @@ class CurveSimMCMC:
             fig.suptitle(f"TT residuals", fontsize=14)
         plt.tight_layout(rect=(0, 0, 1, 0.97))
         try:
-            plt.savefig(plot_filename)
+            plt.savefig(plot_filename, dpi=p.plot_dpi)
         # except:
         #     print(f"{Fore.RED}\nERROR: Saving TT residual plot failed.{Style.RESET_ALL}")
         except (OSError, ValueError) as e:
@@ -760,7 +760,7 @@ class CurveSimMCMC:
         plt.close(fig)
 
     # @stopwatch()
-    def tt_multi_residual_plot(self, steps_done, plot_filename, measured_tt):
+    def tt_multi_residual_plot(self, p: CurveSimParameters, steps_done, plot_filename, measured_tt):
         plot_filename = self.results_directory + plot_filename
         unique_eclipsers = measured_tt["eclipser"].unique()
         n_eclipsers = len(unique_eclipsers)
@@ -806,7 +806,7 @@ class CurveSimMCMC:
                    bbox_to_anchor=(0.175, 0.01, 0.65, 0.1),  # x, y, width, height
                    ncol=5, mode="expand", fontsize="small", frameon=False)
         try:
-            plt.savefig(plot_filename)
+            plt.savefig(plot_filename, dpi=p.plot_dpi)
         # except:
         #     print(f"{Fore.RED}\nERROR: Saving TT multi residual plot failed.{Style.RESET_ALL}")
         except (OSError, ValueError) as e:
@@ -935,7 +935,7 @@ class CurveSimMCMC:
             if "tt_delta" in commands or "all" in commands:
                 CurveSimMCMC.tt_residual_plot(p, steps_done, "tt_delta.png", o.tt.measured_tt)
             if "tt_multi_delta" in commands or "all" in commands:
-                self.tt_multi_residual_plot(steps_done, "tt_multi_delta.png", o.tt.measured_tt)
+                self.tt_multi_residual_plot(p, steps_done, "tt_multi_delta.png", o.tt.measured_tt)
 
         self.high_density_intervals(p)
         if "save_bodies" in commands or "all" in commands:

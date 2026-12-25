@@ -276,8 +276,8 @@
         "lower_curve_y_label_fontsize": 8,
         "lower_curve_y_tick_fontsize": 8,
         "lower_curve_dot_color": "xkcd:green apple",
-        "figure_width": 16,
-        "figure_height": 8,
+        "video_width": 16,
+        "video_height": 8,
         "xlim": 1.25,
         "ylim": 1.0,
         "jacobi_coordinates": true

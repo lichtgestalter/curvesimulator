@@ -1,0 +1,12 @@
+25.12.2026 21:31:06 UTC+0100, curvesimulator version 0.6.15 (developer)
+CurveSimObservations: flux 0, rv 0, tt 0, sim 11809
+CurveSimParameters from config2.ini
+Generating 500 frames for a 20 seconds long video.
+Calculating 11,809 steps: 
+Integrating 11809 steps forwards.  Using Rebound integrator ias15.  10%  20%  30%  40%  50%  60%  70%  80%  90%    0.279 seconds  (42391 steps/second)
+Relative change of energy during simulation: backwards: 0.0, forwards: -15.9 (Log10)
+Animating      500 frames:  10%  20%  30%  40%  50%  60%  70%  80%  90%     4.73 seconds  (106 frames/second)
+./0000/video.mp4 saved.
+Using Rebound integrator ias15. CurveSimResults:
+SomePlanet        4 transits
+Results have been saved in ./0000/
