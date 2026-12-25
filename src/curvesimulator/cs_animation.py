@@ -221,7 +221,7 @@ class CurveSimAnimation:
         """Initialize the matplotlib figure containing up to 4 axis:
         Top left: overhead view
         Top right: edge-on view
-        Bottom: upper curve (default: lightcurve) and lower curve (default :rv-curve)"""
+        Bottom: upper curve (default: lightcurve) and lower curve (default :rv-curve) """
         fig = plt.figure()
         fig.set_dpi(p.video_dpi)
         fig.set_figwidth(p.video_width)
