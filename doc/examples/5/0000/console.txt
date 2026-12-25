@@ -1,0 +1,23 @@
+25.12.2026 22:31:55 UTC+0100, curvesimulator version 0.6.15 (developer)
+Fitting 14 params.
+Running without backend.
+22:32:30 UTC+0100: 100 steps done.  
+Current best fit: log probability: 1859.260,  reduced chi squared: 2.572,  log_norm_term:-4605.732
+ mcmc_results:   11.1 seconds
+22:32:52 UTC+0100: 200 steps done.  
+Current best fit: log probability: 2154.475,  reduced chi squared: 1.378,  log_norm_term:-4784.410
+ mcmc_results:   12.2 seconds
+22:33:15 UTC+0100: 300 steps done.  
+Current best fit: log probability: 2154.475,  reduced chi squared: 1.378,  log_norm_term:-4784.410
+ mcmc_results:   11.5 seconds
+22:33:37 UTC+0100: 400 steps done.  
+Current best fit: log probability: 2159.145,  reduced chi squared: 0.794,  log_norm_term:-4592.250
+ mcmc_results:   11.8 seconds
+22:33:59 UTC+0100: 500 steps done.  
+Current best fit: log probability: 2175.000,  reduced chi squared: 1.326,  log_norm_term:-4807.504
+ mcmc_results:   12.5 seconds
+22:34:21 UTC+0100: 600 steps done.  
+Current best fit: log probability: 2178.422,  reduced chi squared: 0.907,  log_norm_term:-4669.914
+ mcmc_results:   11.3 seconds
+22:34:41 UTC+0100: 700 steps done.  
+Current best fit: log probability: 2178.422,  reduced chi squared: 0.907,  log_norm_term:-4669.914

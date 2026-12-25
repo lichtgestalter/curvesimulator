@@ -110,7 +110,7 @@ class CurveSimParameters:
         self.verbose = self.read_param(config, section, "verbose", "False", evaluate=True, forced_type=bool)
         self.plot_width = self.read_param(config, section, "plot_width", "10", evaluate=True, forced_type=int, lower=1, upper=1000)
         self.plot_height = self.read_param(config, section, "plot_height", "6", evaluate=True, forced_type=int, lower=1, upper=1000)
-        self.plot_dpi = self.read_param(config, section, "plot_dpi", "100", evaluate=True, forced_type=int)
+        self.plot_dpi = self.read_param(config, section, "plot_dpi", "200", evaluate=True, forced_type=int)
         self.print_initial_body_states = self.read_param(config, section, "print_initial_body_states", "False", evaluate=True, forced_type=bool)
         self.transit_precision = self.read_param(config, section, "transit_precision", "1", evaluate=True, forced_type=float, lower=0)
         self.flux_data_directory = self.read_param(config, section, "flux_data_directory", ".", evaluate=False, forced_type=str)
@@ -180,7 +180,7 @@ class CurveSimParameters:
         self.video_file = CurveSimParameters.check_filename_and_add_path(self.video_file, "video_file", self.results_directory)
         self.frames = self.read_param(config, section, "frames", "250", evaluate=True, forced_type=int, lower=1)
         self.fps = self.read_param(config, section, "fps", "25", evaluate=True, forced_type=int, lower=1)
-        self.video_dpi = self.read_param(config, section, "video_dpi", "100", evaluate=True, forced_type=int)
+        self.video_dpi = self.read_param(config, section, "video_dpi", "150", evaluate=True, forced_type=int)
         self.clockwise = self.read_param(config, section, "clockwise", "False", evaluate=True, forced_type=bool)
 
         section = "VideoScale"
